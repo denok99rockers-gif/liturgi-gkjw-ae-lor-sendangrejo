@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liturgi Digital Lengkap - Full Lyrics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: ['selector', '[data-theme="dark"]'],
+        }
+    </script>
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --bg-color: #fdf2f8;
+            --text-color: #1e1b4b;
+            --primary: #581c87;
+            --secondary: #db2777;
+            --accent: #7c3aed;
+            --modal-bg: rgba(255, 255, 255, 0.7);
+        }
+
+        [data-theme="dark"] {
+            --glass-bg: rgba(15, 23, 42, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --bg-color: #020617;
+            --text-color: #ffffff;
+            --primary: #e9d5ff;
+            --secondary: #fda4af;
+            --accent: #ddd6fe;
+            --modal-bg: rgba(2, 6, 23, 0.9);
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg-color); 
+            color: var(--text-color);
+            background-attachment: fixed;
+            scroll-behavior: smooth; 
+            overflow-x: hidden;
+            min-height: 100vh;
+            transition: background-color 0.5s ease;
+        }
+
+        h1, h2, h3, h4, .serif { font-family: 'Playfair Display', serif; }
+
+        /* Animated Background Blobs */
+        .blob {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.6;
+            animation: move 20s infinite alternate;
+        }
+        .blob-1 { background: #fae8ff; top: -10%; left: -10%; }
+        .blob-2 { background: #f0f9ff; bottom: -10%; right: -10%; animation-delay: -5s; }
+        .blob-3 { background: #fff1f2; top: 40%; left: 30%; animation-delay: -10s; }
+
+        [data-theme="dark"] .blob-1 { background: #4c1d95; }
+        [data-theme="dark"] .blob-2 { background: #1e40af; }
+        [data-theme="dark"] .blob-3 { background: #831843; }
+
+        @keyframes move {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(100px, 50px) scale(1.1); }
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, rgba(88, 28, 135, 0.8), rgba(219, 39, 119, 0.7)), 
+                        url('background.jpg');
+            background-size: cover; background-position: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .glass {
+            background-color: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 2px dashed var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+        [data-theme="dark"] .glass {
+            border-style: solid;
+        }
+
+        .liturgy-item {
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+        .liturgy-item:hover { 
+            transform: translateY(-5px) scale(1.02);
+            background: var(--glass-bg);
+            border-color: var(--secondary);
+            box-shadow: 0 15px 35px rgba(219, 39, 119, 0.15);
+        }
+
+        .sticky-header {
+            position: fixed; top: -100px; left: 0; width: 100%; z-index: 50;
+            transition: top 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .sticky-header.show { top: 0; }
+        .progress-bar { height: 4px; background: var(--secondary); width: 0%; transition: width 0.1s; }
+
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(46, 16, 101, 0.4); z-index: 100; backdrop-filter: blur(12px);
+            align-items: center; justify-content: center; padding: 1rem;
+        }
+        .modal-overlay.show { display: flex; animation: fadeIn 0.3s ease; }
+        
+        .modal-content {
+            background: var(--modal-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            width: 100%; max-width: 800px; max-height: 85vh;
+            overflow-y: auto; border-radius: 2.5rem; 
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            color: var(--text-color);
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .lyrics-container { line-height: 1.8; color: var(--text-color); }
+        .lyrics-bait { margin-bottom: 2rem; text-align: center; }
+        .lyrics-bait h6 { color: var(--secondary); font-weight: 800; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .lyrics-ref { 
+            font-style: italic; font-weight: 600; color: var(--accent); 
+            background: rgba(192, 132, 252, 0.1); 
+            backdrop-filter: blur(5px);
+            padding: 1.5rem; border-radius: 1.5rem; margin: 1.5rem 0; 
+            border: 1px solid rgba(192, 132, 252, 0.1);
+        }
+        
+        .scripture-box {
+            background: rgba(253, 242, 248, 0.05); 
+            backdrop-filter: blur(5px);
+            padding: 2rem; border-radius: 1.5rem; border-left: 6px solid var(--secondary);
+            font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--text-color); line-height: 1.8;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .scripture-box b { color: var(--secondary); margin-right: 4px; font-size: 0.9em; }
+
+        .btn-song {
+            background: rgba(255, 255, 255, 0.3); 
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--secondary);
+            padding: 0.75rem 1rem; border-radius: 1.25rem;
+            font-weight: 700; color: var(--secondary); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+            font-size: 0.875rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+            border-style: solid !important; /* Ensure it stays solid even if .glass is present */
+        }
+        [data-theme="dark"] .btn-song {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .btn-song:hover { 
+            background: var(--secondary); 
+            color: white !important;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(219, 39, 119, 0.25);
+        }
+        [data-theme="dark"] .btn-song:hover {
+            background: var(--primary);
+            box-shadow: 0 10px 20px rgba(192, 132, 252, 0.25);
+        }
+
+        .btn-lyric-inline {
+            width: 100%;
+            padding: 1rem;
+            margin-top: 1rem;
+            background: rgba(219, 39, 119, 0.05);
+            border: 2px solid var(--secondary);
+            border-radius: 1.25rem;
+            color: var(--secondary);
+            font-weight: 800;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-lyric-inline:hover {
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 8px 16px rgba(219, 39, 119, 0.2);
+            transform: translateY(-2px);
+        }
+        [data-theme="dark"] .btn-lyric-inline {
+            background: rgba(253, 164, 175, 0.05);
+            color: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; width: 100%; height: 70px;
+            z-index: 40; display: flex; justify-content: space-around; align-items: center;
+            border-top: 1px solid var(--glass-border);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .nav-item {
+            display: flex; flex-direction: column; align-items: center; gap: 4px;
+            font-size: 0.7rem; font-weight: 600; color: var(--text-color); opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+        .nav-item.active { opacity: 1; color: var(--secondary); }
+        .nav-item svg { width: 20px; height: 20px; }
+
+        @media (min-width: 768px) { .bottom-nav { display: none; } }
+
+        /* Lightbox Image Pop-up */
+        #lightbox {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.9); z-index: 200; backdrop-filter: blur(10px);
+            align-items: center; justify-content: center; padding: 2rem; cursor: zoom-out;
+        }
+        #lightbox.show { display: flex; animation: fadeIn 0.3s ease; }
+        #lightbox img { 
+            max-width: 100%; max-height: 90vh; border-radius: 1rem; 
+            box-shadow: 0 0 50px rgba(0,0,0,0.5); border: 2px solid rgba(255,255,255,0.1);
+            transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        #lightbox.show img { transform: scale(1); }
+    </style>
+</head>
+<body>
+    <!-- Animated Blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- Sticky Header -->
+    <nav id="stickyHeader" class="sticky-header glass px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <div class="relative w-10 h-10 rounded-full border-2 border-white/50 shadow-lg overflow-hidden ring-2 ring-secondary/20">
+                <video src="logo-gkjw.mp4" class="w-full h-full object-cover" autoplay loop muted playsinline aria-label="Logo"></video>
+            </div>
+            <span class="font-serif italic font-bold text-xl text-purple-900 dark:text-pink-300">Liturgi Digital</span>
+        </div>
+        <div class="flex items-center gap-4">
+            <button id="themeToggle" class="p-2 hover:bg-white/20 rounded-full transition-all">
+                <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M16.071 16.071l.707.707M7.929 7.929l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" /></svg>
+                <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+            </button>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full">
+            <div id="scrollProgress" class="progress-bar"></div>
+        </div>
+    </nav>
+
+    <div id="appModal" class="modal-overlay" onclick="closeModal()">
+        <div class="modal-content shadow-2xl glass" onclick="event.stopPropagation()">
+            <div class="sticky top-0 bg-white/80 dark:bg-white/10 backdrop-blur-xl px-8 py-6 border-b border-white/20 flex justify-between items-center z-10">
+                <div>
+                    <span id="mCat" class="text-[10px] font-black tracking-widest text-secondary uppercase bg-secondary/10 px-2 py-1 rounded"></span>
+                    <h3 id="mTitle" class="text-2xl font-bold font-serif text-slate-900 dark:text-white"></h3>
+                </div>
+                <button onclick="closeModal()" class="p-2 hover:bg-white/10 rounded-full transition text-secondary">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div id="mBody" class="p-8 md:p-12 text-lg"></div>
+        </div>
+    </div>
+
+    <!-- Lightbox for Images -->
+    <div id="lightbox" onclick="closeLightbox()">
+        <img id="lightboxImg" src="" alt="Zoomed Image">
+        <button class="absolute top-6 right-6 text-white p-2 bg-white/10 rounded-full hover:bg-white/20 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+    </div>
+
+    <!-- HERO -->
+    <header class="hero-section text-white py-24 px-6 text-center shadow-xl">
+        <!-- Profile Avatar Main -->
+        <div class="mb-8 flex justify-center">
+            <div class="relative group">
+                <div class="absolute -inset-1 bg-gradient-to-r from-secondary to-accent rounded-full blur opacity-40 group-hover:opacity-100 transition duration-700"></div>
+                <div class="relative w-24 h-24 rounded-full border-4 border-white/30 shadow-2xl overflow-hidden ring-4 ring-white/10">
+                    <video src="logo-gkjw.mp4" class="w-full h-full object-cover transform transition duration-500 group-hover:scale-110" autoplay loop muted playsinline aria-label="Logo"></video>
+                </div>
+            </div>
+        </div>
+        <p class="text-pink-200 text-xs font-bold tracking-[0.5em] uppercase mb-4">Minggu, 1 Maret 2026</p>
+        <h1 class="text-4xl md:text-6xl font-bold font-serif italic mb-6">Bertobat Memulihkan Rumah Tuhan</h1>
+        <div class="h-1 w-24 bg-pink-400 mx-auto mb-6 rounded-full"></div>
+        <p class="text-pink-50 text-lg max-w-2xl mx-auto italic font-light">"Sebab Ia mendidik kita supaya kita meninggalkan kefasikan dan keinginan duniawi."</p>
+    </header>
+
+    <!-- QUICK ACCESS SONGS -->
+    <section class="py-16 bg-transparent">
+        <div class="max-w-6xl mx-auto px-6 scroll-reveal">
+            <h2 class="text-center font-serif text-slate-800 dark:text-slate-100 text-3xl italic mb-10">Daftar Nyanyian</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
+                <button onclick="openModal('kj244')" class="btn-song glass">KJ 244</button>
+                <button onclick="openModal('pkj179')" class="btn-song glass">PKJ 179</button>
+                <button onclick="openModal('kj454')" class="btn-song glass">KJ 454</button>
+                <button onclick="openModal('ujilah')" class="btn-song glass">UJILAH AKU</button>
+                <button onclick="openModal('kj367')" class="btn-song glass">KJ 367</button>
+                <button onclick="openModal('kj376')" class="btn-song glass">KJ 376</button>
+                <button onclick="openModal('kj474')" class="btn-song glass">KJ 474</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- LITURGY STEPS -->
+    <section class="py-16 pb-32">
+        <div class="max-w-2xl mx-auto px-6">
+            <div class="space-y-6">
+                <!-- Role Header -->
+                <div class="pt-12 mb-8 scroll-reveal">
+                    <h3 class="text-center font-serif text-slate-800 dark:text-slate-100 text-3xl italic">LITURGOS</h3>
+                    <div class="h-1 w-24 bg-pink-400 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="liturgy-item glass bg-purple-900/90 text-white border-purple-500/30 scroll-reveal" onclick="openModal('votum')">
+                    <p class="text-pink-300 text-[10px] font-bold uppercase tracking-widest">01. Pembukaan</p>
+                    <h4 class="text-xl font-serif italic">Votum & Salam</h4>
+                </div>
+
+                <div class="liturgy-item glass scroll-reveal" onclick="openModal('pujian_awal')">
+                    <p class="text-secondary text-[10px] font-bold uppercase tracking-widest">02. Pujian</p>
+                    <h4 class="text-xl font-bold text-slate-800 dark:text-slate-100">Nyanyian Pembuka (KJ 244)</h4>
+                </div>
+
+                <div class="liturgy-item glass scroll-reveal" onclick="openModal('tobat')">
+                    <p class="text-secondary text-[10px] font-bold uppercase tracking-widest">03. Liturgis</p>
+                    <h4 class="text-xl font-bold text-slate-800 dark:text-slate-100">Panggilan Pertobatan</h4>
+                </div>
+
+                <div class="liturgy-item glass scroll-reveal" onclick="openModal('pengampunan')">
+                    <p class="text-secondary text-[10px] font-bold uppercase tracking-widest">04. Liturgis</p>
+                    <h4 class="text-xl font-bold text-slate-800 dark:text-slate-100">Berita Pengampunan & PKJ 179</h4>
+                </div>
+
+                <div class="my-12 p-8 glass rounded-[3rem] border-2 border-dashed border-slate-300 dark:border-slate-700 scroll-reveal">
+                    <h5 class="text-center text-[10px] font-black tracking-[0.4em] text-secondary mb-8 uppercase">Pelayanan Firman</h5>
+                    <div class="space-y-4">
+                        <button onclick="openModal('lekt_1')" class="w-full text-left p-6 glass rounded-2xl border-white/5 hover:border-secondary transition shadow-sm">
+                            <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-tighter">LEKTUR I</span>
+                            <span class="font-bold text-slate-800 dark:text-slate-100 italic">Kejadian 12 : 1 - 4</span>
+                        </button>
+                        <button onclick="openModal('lekt_2')" class="w-full text-left p-6 glass rounded-2xl border-white/5 hover:border-secondary transition shadow-sm">
+                            <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">LEKTUR II</span>
+                            <span class="font-bold text-slate-800 dark:text-slate-100 italic">Roma 4 : 1-5, 13-17</span>
+                        </button>
+                        <button onclick="openModal('lekt_3')" class="w-full text-left p-6 bg-pink-600/90 text-white rounded-2xl border border-pink-400/30 hover:bg-pink-700 transition shadow-lg backdrop-blur-md">
+                            <span class="block text-[10px] font-bold text-pink-200">INJIL</span>
+                            <span class="font-bold italic">Yohanes 3 : 1 - 17</span>
+                        </button>
+                        <button onclick="openModal('khotbah')" class="w-full p-6 bg-purple-950/90 text-white rounded-2xl shadow-xl hover:bg-black transition backdrop-blur-md">
+                            <span class="text-lg font-serif italic text-pink-200">Khotbah & Ilustrasi</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="liturgy-item glass scroll-reveal" onclick="openModal('pengakuan_iman')">
+                    <p class="text-secondary text-[10px] font-bold uppercase tracking-widest">05. Liturgis</p>
+                    <h4 class="text-xl font-bold text-slate-900 dark:text-white">Pengakuan Iman Rasuli</h4>
+                </div>
+
+                <div class="liturgy-item glass scroll-reveal" onclick="openModal('syafaat')">
+                    <p class="text-secondary text-[10px] font-bold uppercase tracking-widest">06. Liturgis</p>
+                    <h4 class="text-xl font-bold text-slate-900 dark:text-white">Doa Syafaat</h4>
+                </div>
+
+                <div class="liturgy-item glass scroll-reveal" onclick="openModal('persembahan')">
+                    <p class="text-secondary text-[10px] font-bold uppercase tracking-widest">07. Syukur</p>
+                    <h4 class="text-xl font-bold text-slate-900 dark:text-white">Persembahan Syukur & KJ 367</h4>
+                </div>
+
+                <div class="liturgy-item glass bg-purple-800/80 text-white border-purple-400/30 scroll-reveal" onclick="openModal('pengutusan')">
+                    <p class="text-pink-200 text-[10px] font-bold uppercase tracking-widest">08. Pengutusan</p>
+                    <h4 class="text-xl font-serif italic">Panggilan Pengutusan</h4>
+                </div>
+
+                <div class="liturgy-item bg-gradient-to-br from-pink-600/90 to-pink-800/90 text-white shadow-2xl border-pink-400/30 backdrop-blur-md scroll-reveal" onclick="openModal('berkat')">
+                    <p class="text-pink-100 text-[10px] font-bold uppercase tracking-widest">09. Akhir</p>
+                    <h4 class="text-2xl font-serif italic">Berkat & Amin</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 pb-32 px-6 text-center scroll-reveal">
+        <div class="h-[1px] w-24 bg-secondary/30 mx-auto mb-8 rounded-full"></div>
+        <div class="glass inline-block px-8 py-4 rounded-3xl border-white/10">
+            <p class="text-sm font-medium tracking-widest uppercase opacity-70">
+                &copy; 2026 Liturgi Digital
+            </p>
+            <p class="text-lg font-serif italic mt-2 text-secondary">
+                design by <span class="font-bold">deniraja99</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bottom Nav (Mobile) -->
+    <nav class="bottom-nav glass md:hidden">
+        <a href="#" class="nav-item active">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+            <span>Home</span>
+        </a>
+        <a href="javascript:void(0)" onclick="window.scrollTo({top: document.querySelector('section.py-16.bg-transparent').offsetTop - 100, behavior: 'smooth'})" class="nav-item">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" /></svg>
+            <span>Lagu</span>
+        </a>
+        <a href="javascript:void(0)" onclick="window.scrollTo({top: document.querySelector('section.py-16.pb-32').offsetTop - 100, behavior: 'smooth'})" class="nav-item">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+            <span>Liturgi</span>
+        </a>
+        <a href="javascript:void(0)" onclick="setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')" class="nav-item">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+            <span>Tema</span>
+        </a>
+    </nav>
+
+    <script>
+        const content = {
+            votum: {
+                cat: "Liturgis",
+                title: "Votum & Salam",
+                body: `
+                <div class="space-y-6 text-center">
+                    <div class="p-8 glass bg-secondary/5 rounded-3xl border border-secondary/10">
+                        <p class="text-sm text-secondary font-bold mb-4 uppercase">LITURGOS:</p>
+                        <p class="text-2xl font-serif italic leading-relaxed">
+                            "Pertolongan kita ialah dalam nama TUHAN, yang menjadikan langit dan bumi. Yang kasih setia-Nya kekal untuk selama-lamanya dan yang tidak meninggalkan pekerjaan tangan-Nya."
+                        </p>
+                    </div>
+                    <p class="font-bold text-secondary italic">JEMAAT: (Menyanyi) AMIN.. AMIN.. AMIN..</p>
+                    <hr class="border-secondary/20">
+                    <p class="text-lg italic opacity-80">"Kasih karunia dan damai sejahtera dari Allah, Bapa kita dan dari Tuhan Yesus Kristus, serta persekutuan Roh Kudus menyertai saudara sekalian."</p>
+                    <p class="font-bold italic">JEMAAT: "Dan menyertai saudara juga."</p>
+                </div>`
+            },
+            pujian_awal: {
+                cat: "Nyanyian",
+                title: "Pujian Pembuka",
+                body: `<div class="text-center">
+                    <p class="mb-6 italic text-slate-500">Jemaat berdiri dan memuji Tuhan:</p>
+                    <button onclick="openModal('kj244')" class="btn-lyric-inline">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" /></svg>
+                        BUKA LIRIK KJ 244
+                    </button>
+                </div>`
+            },
+            tobat: {
+                cat: "Liturgis",
+                title: "Panggilan Pertobatan",
+                body: `<div class="space-y-6">
+                    <p class="text-lg opacity-90">Marilah kita mengaku dosa kita di hadapan Tuhan yang kudus. Kita sering membangun kemegahan diri di atas kehancuran rumah Tuhan...</p>
+                    <div class="p-6 glass bg-secondary/5 border-l-4 border-secondary rounded-xl italic">
+                        "Ya Tuhan, pulihkanlah hati kami yang seringkali menyimpang. Bersihkanlah bait-Mu ini agar layak bagi-Mu."
+                    </div>
+                    <p class="text-center font-bold text-secondary">AMEN.</p>
+                </div>`
+            },
+            pengampunan: {
+                cat: "Liturgis",
+                title: "Berita Anugerah",
+                body: `<div class="space-y-6 text-center">
+                    <div class="scripture-box glass bg-secondary/5 border-l-secondary">"Sebab Ia mendidik kita supaya kita meninggalkan kefasikan dan keinginan duniawi..." (Titus 2:11-12)</div>
+                    <p class="font-bold text-secondary">Berdasarkan Firman Tuhan, dosa saudara telah diampuni!</p>
+                    <button onclick="openModal('pkj179')" class="btn-lyric-inline">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" /></svg>
+                        RESPONS: PKJ 179
+                    </button>
+                </div>`
+            },
+            lekt_1: { 
+                cat: "Alkitab", 
+                title: "Kejadian 12 : 1 - 4", 
+                body: `<div class="scripture-box">
+                    <p><b>1</b> Berfirmanlah TUHAN kepada Abram: "Pergilah dari negerimu dan dari sanak saudaramu dan dari rumah bapamu ini ke negeri yang akan Kutunjukkan kepadamu;</p>
+                    <p><b>2</b> Aku akan membuat engkau menjadi bangsa yang besar, dan memberkati engkau serta membuat namamu masyhur; dan engkau akan menjadi berkat.</p>
+                    <p><b>3</b> Aku akan memberkati orang-orang yang memberkati engkau, dan mengutuk orang-orang yang mengutuk engkau, dan olehmu segala kaum di muka bumi akan mendapat berkat."</p>
+                    <p><b>4</b> Lalu pergilah Abram seperti yang difirmankan TUHAN kepadanya, dan Lotpun ikut bersama-sama dengan dia; Abram berumur tujuh puluh lima tahun, ketika ia berangkat dari Haran.</p>
+                </div>` 
+            },
+            lekt_2: { 
+                cat: "Alkitab", 
+                title: "Roma 4 : 1-5, 13-17", 
+                body: `<div class="scripture-box glass !bg-secondary/5">
+                    <p><b>1</b> Jadi apakah akan kita katakan tentang Abraham, bapa leluhur kita menurut daging?</p>
+                    <p><b>2</b> Sebab jikalau Abraham dibenarkan karena perbuatannya, maka ia beroleh dasar untuk bermegah, tetapi tidak di hadapan Allah.</p>
+                    <p><b>3</b> Sebab apakah dikatakan nas Kitab Suci? "Lalu percayalah Abraham kepada Allah, dan hal itu diperhitungkan kepadanya sebagai kebenaran."</p>
+                    <p><b>4</b> Kalau ada orang yang bekerja, upahnya tidak diperhitungkan sebagai hadiah, tetapi sebagai haknya.</p>
+                    <p><b>5</b> Tetapi kalau ada orang yang tidak bekerja, namun percaya kepada Dia yang membenarkan orang fasik, imannya diperhitungkan menjadi kebenaran.</p>
+                    <p class="text-slate-300 my-4 text-center">...</p>
+                    <p><b>13</b> Sebab bukan karena hukum Taurat telah diberikan janji kepada Abraham dan keturunannya, bahwa ia akan memiliki dunia, tetapi karena kebenaran berdasarkan iman.</p>
+                    <p><b>14</b> Sebab jika mereka yang mendasarkan hidupnya pada hukum Taurat, menerima bagian yang dijanjikan itu, maka sia-sialah iman dan batallah janji itu.</p>
+                    <p><b>15</b> Karena hukum Taurat membangkitkan murka, tetapi di mana tidak ada hukum Taurat, di situ tidak ada juga pelanggaran.</p>
+                    <p><b>16</b> Karena itulah kebenaran berdasarkan iman supaya merupakan kasih karunia, sehingga janji itu berlaku bagi semua keturunan Abraham, bukan hanya bagi mereka yang hidup dari hukum Taurat, tetapi juga bagi mereka yang hidup dari iman Abraham. Sebab Abraham adalah bapa kita semua,</p>
+                    <p><b>17</b> seperti ada tertulis: "Engkau telah Kutetapkan menjadi bapa banyak bangsa" — di hadapan Allah yang kepada-Nya ia percaya, yaitu Allah yang menghidupkan orang mati dan yang memanggil dengan firman-Nya apa yang tidak ada menjadi ada.</p>
+                </div>` 
+            },
+            lekt_3: { 
+                cat: "Alkitab", 
+                title: "Yohanes 3 : 1 - 17", 
+                body: `<div class="scripture-box glass !bg-pink-500/5 !border-l-pink-600">
+                    <p><b>1</b> Adalah seorang Farisi yang bernama Nikodemus, seorang pemimpin agama Yahudi.</p>
+                    <p><b>2</b> Ia datang pada waktu malam kepada Yesus dan berkata: "Rabbi, kami tahu, bahwa Engkau datang sebagai guru yang diutus Allah; sebab tidak ada seorangpun yang dapat mengadakan tanda-tanda yang Engkau adakan itu, jika Allah tidak menyertainya."</p>
+                    <p><b>3</b> Yesus menjawab, kata-Nya: "Aku berkata kepadamu, sesungguhnya jika seorang tidak dilahirkan kembali, ia tidak dapat melihat Kerajaan Allah."</p>
+                    <p><b>4</b> Kata Nikodemus kepada-Nya: "Bagaimanakah mungkin seorang dilahirkan, kalau ia sudah tua? Dapatkah ia masuk kembali ke dalam rahim ibunya dan dilahirkan lagi?"</p>
+                    <p><b>5</b> Jawab Yesus: "Aku berkata kepadamu, sesungguhnya jika seorang tidak dilahirkan dari air dan Roh, ia tidak dapat masuk ke dalam Kerajaan Allah.</p>
+                    <p><b>6</b> Apa yang dilahirkan dari daging, adalah daging, dan apa yang dilahirkan dari Roh, adalah roh.</p>
+                    <p><b>7</b> Janganlah engkau heran, karena Aku berkata kepadamu: Kamu harus dilahirkan kembali.</p>
+                    <p><b>8</b> Angin bertiup ke mana ia mau, dan engkau mendengar bunyinya, tetapi engkau tidak tahu dari mana ia datang atau ke mana ia pergi. Demikianlah halnya dengan setiap orang yang dilahirkan dari Roh."</p>
+                    <p><b>9</b> Nikodemus menjawab, kata-Nya: "Bagaimanakah mungkin hal itu terjadi?"</p>
+                    <p><b>10</b> Jawab Yesus: "Engkau adalah pengajar Israel, dan engkau tidak mengerti hal-hal itu?</p>
+                    <p><b>11</b> Aku berkata kepadamu, sesungguhnya kami berkata-kata tentang apa yang kami ketahui dan kami bersaksi tentang apa yang kami lihat, tetapi kamu tidak menerima kesaksian kami.</p>
+                    <p><b>12</b> Kamu tidak percaya, waktu Aku berkata-kata kepadamu tentang hal-hal duniawi, bagaimana kamu akan percaya, kalau Aku berkata-kata kepadamu tentang hal-hal sorgawi?</p>
+                    <p><b>13</b> Tidak ada seorangpun yang telah naik ke sorga, selain dari pada Dia yang telah turun dari sorga, yaitu Anak Manusia.</p>
+                    <p><b>14</b> Dan sama seperti Musa meninggikan ular di padang gurun, demikian juga Anak Manusia harus ditinggikan,</p>
+                    <p><b>15</b> supaya setiap orang yang percaya kepada-Nya beroleh hidup yang kekal.</p>
+                    <p><b>16</b> Karena begitu besar kasih Allah akan dunia ini, sehingga Ia telah mengaruniakan Anak-Nya yang tunggal, supaya setiap orang yang percaya kepada-Nya tidak binasa, melainkan beroleh hidup yang kekal.</p>
+                    <p><b>17</b> Sebab Allah mengutus Anak-Nya ke dalam dunia bukan untuk menghakimi dunia, melainkan untuk menyelamatkannya oleh Dia.</p>
+                </div>` 
+            },
+            khotbah: { 
+                cat: "Firman", 
+                title: "Ilustrasi Khotbah", 
+                body: `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">` + 
+                      [1,2,3,4,5,6,7,8,9,10,11,12,13].map(i => `
+                        <div class="relative group overflow-hidden rounded-2xl border border-secondary/20 shadow-lg cursor-zoom-in" onclick="openLightbox('img/${i}.jpg')">
+                            <img src="img/${i}.jpg" class="w-full h-auto object-cover transform transition duration-500 group-hover:scale-110" alt="Ilustrasi ${i}">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
+                                <span class="text-white text-xs font-bold tracking-widest uppercase">Klik untuk perbesar</span>
+                            </div>
+                        </div>`).join('') + 
+                      `</div>` 
+            },
+            pengakuan_iman: {
+                cat: "Liturgis",
+                title: "Pengakuan Iman Rasuli",
+                body: `<div class="lyrics-container text-center italic font-serif text-xl space-y-4">
+                    <p>Aku percaya kepada Allah, Bapa yang Mahakuasa, Khalik langit dan bumi.</p>
+                    <p>Dan kepada Yesus Kristus, Anak-Nya yang tunggal Tuhan kita,</p>
+                    <p>Yang dikandung dari Roh Kudus, lahir dari anak dara Maria,</p>
+                    <p>Yang menderita di bawah pemerintahan Pontius Pilatus, disalibkan, mati dan dikuburkan, turun ke dalam kerajaan maut,</p>
+                    <p>Pada hari yang ketiga bangkit pula dari antara orang mati,</p>
+                    <p>Naik ke sorga, duduk di sebelah kanan Allah Bapa yang Mahakuasa,</p>
+                    <p>Dan akan datang dari sana untuk menghakimi orang yang hidup dan yang mati.</p>
+                    <p>Aku percaya kepada Roh Kudus;</p>
+                    <p>Gereja yang kudus dan am; persekutuan orang kudus;</p>
+                    <p>Pengampunan dosa; kebangkitan daging; dan hidup yang kekal. AMIN.</p>
+                </div>`
+            },
+            syafaat: {
+                cat: "Doa",
+                title: "Doa Syafaat",
+                body: `<ul class="space-y-4">
+                    <li class="p-4 glass bg-secondary/5 rounded-xl border-secondary/10"><b>Gereja:</b> Pelayanan dan kesatuan jemaat.</li>
+                    <li class="p-4 glass bg-pink-500/5 rounded-xl border-pink-500/10"><b>Bangsa:</b> Kedamaian dan keadilan di Indonesia.</li>
+                    <li class="p-4 glass bg-secondary/5 rounded-xl border-secondary/10"><b>Sakit:</b> Kekuatan bagi yang sedang dalam pemulihan.</li>
+                </ul>`
+            },
+            persembahan: {
+                cat: "Syukur",
+                title: "Persembahan Syukur",
+                body: `<div class="text-center space-y-6">
+                    <p class="italic text-lg opacity-80">"Tetapi aku, dengan ucapan syukur akan kupersembahkan korban kepada-Mu..." (Yunus 2:9)</p>
+                    <button onclick="openModal('kj367')" class="btn-lyric-inline">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" /></svg>
+                        NYANYIAN: KJ 367
+                    </button>
+                </div>`
+            },
+            pengutusan: {
+                cat: "Liturgis",
+                title: "Lagu Penutup",
+                body: `<div class="text-center space-y-6">
+                    <p class="text-lg italic opacity-70">Jemaat berdiri untuk diutus ke dalam dunia, membawa pemulihan dan kasih Kristus.</p>
+                    <button onclick="openModal('kj376')" class="btn-lyric-inline">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" /></svg>
+                        NYANYI: KJ 376
+                    </button>
+                </div>`
+            },
+            berkat: {
+                cat: "Penutup",
+                title: "Berkat Tuhan",
+                body: `<div class="text-center space-y-8">
+                    <div class="p-6 glass bg-secondary/5 border-2 border-secondary/10 rounded-3xl shadow-sm">
+                        <p class="text-xl italic leading-relaxed font-serif">
+                            "TUHAN memberkati engkau dan melindungi engkau; TUHAN menyinari engkau dengan wajah-Nya; TUHAN menghadapkan wajah-Nya kepadamu dan memberi engkau damai sejahtera."
+                        </p>
+                    </div>
+                    <div class="flex justify-center gap-4 text-3xl font-black text-secondary italic">
+                        <span>AMIN</span><span>AMIN</span><span>AMIN</span>
+                    </div>
+                    <hr class="border-secondary/10">
+                    <button onclick="openModal('kj474')" class="btn-lyric-inline">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" /></svg>
+                        Lagu Penutup: KJ 474
+                    </button>
+                </div>`
+            },
+
+            // --- FULL LYRICS DATA ---
+            kj244: {
+                cat: "Pujian",
+                title: "KJ 244: Puji Allah Pencipta",
+                body: `<div class="lyrics-container">
+                    <div class="lyrics-bait"><h6>Bait 1</h6><p>Puji Allah Pencipta, Haleluya,<br>Mahatinggi di sorga, Haleluya!<br>Agung sungguh kuasa-Nya, Haleluya,<br>dalam amat kasih-Nya, Haleluya!</p></div>
+                    <div class="lyrics-bait"><h6>Bait 2</h6><p>Puji Anak Tunggal-Nya, Haleluya,<br>Jurus’lamat dunia, Haleluya!<br>Ia mati bangkitlah, Haleluya,<br>pintu sorga buka-Nya, Haleluya!</p></div>
+                    <div class="lyrics-bait"><h6>Bait 3</h6><p>Puji Roh Kudus mulia, Haleluya,<br>Penghibur yang setia, Haleluya!<br>Ia pimpin umat-Nya, Haleluya,<br>masuk dalam t’rang baka, Haleluya!</p></div>
+                </div>`
+            },
+            pkj179: {
+                cat: "Pujian",
+                title: "PKJ 179: Kasih Paling Agung",
+                body: `<div class="lyrics-container">
+                    <div class="lyrics-bait"><h6>Bait 1</h6><p>Kasih paling agung dari Tuhanku;<br>kini kusadari di dalam hatiku.<br>Yesus Mahakasih dan Mahakudus,<br>korbankan diri-Nya agar ‘ku ditebus.</p></div>
+                    <div class="lyrics-ref"><p>Refrein:<br>Dia menanggung dosa umat manusia,<br>biar manusia bebas dari hukuman-Nya.</p></div>
+                    <div class="lyrics-bait"><h6>Bait 2</h6><p>Kasih paling agung, tidak terperi,<br>Yesus memberikannya dengan rendah hati.<br>Ia menderita dihina dicerca,<br>agar kita selamat dan hidup selamanya.</p></div>
+                    <div class="lyrics-bait"><h6>Bait 3</h6><p>Mari kita balas kasih Tuhan kita,<br>dengan segenap hati dan jiwa raga.<br>Layani sesama dengan sukacita,<br>wartakanlah kasih-Nya ke seluruh dunia.</p></div>
+                </div>`
+            },
+            kj454: {
+                cat: "Pujian",
+                title: "KJ 454: Indahnya Saat yang Teduh",
+                body: `<div class="lyrics-container">
+                    <div class="lyrics-bait"><h6>Bait 1</h6><p>Indahnya saat yang teduh menghadap takhta Bapaku:<br>kunaikkan doa pada-Nya, sehingga hatiku lega.<br>Di waktu bimbang dan gentar, jiwaku aman dan segar;<br>‘ku bebas dari seteru di dalam saat yang teduh.</p></div>
+                    <div class="lyrics-bait"><h6>Bait 2</h6><p>Indahnya saat yang teduh dengan sayapnya imanku<br>ke atas gunung yang fana ke rumah Bapa menyembah.<br>Terlepas dari pencoba, ‘ku rindu rumah Bapa-Nya,<br>dan kutanggalkan bebanmu di dalam saat yang teduh.</p></div>
+                    <div class="lyrics-bait"><h6>Bait 3</h6><p>Indahnya saat yang teduh penampung doa yang tulus,<br>dari hadirat Bapaku ‘ku tidak pulang mengeluh.<br>Selama belum kulihat wajah-Nya di dalam t’rang,<br>‘kan kusembah Tuhanku di dalam saat yang teduh.</p></div>
+                </div>`
+            },
+            ujilah: {
+                cat: "Lagu",
+                title: "Ujilah Aku Tuhan",
+                body: `<div class="lyrics-container text-center">
+                    <p class="text-xl mb-4">Ujilah aku Tuhan, cobalah aku Tuhan<br>Selidiki batinku dan hatiku<br>Mataku tertuju pada-Mu</p>
+                    <div class="lyrics-ref">
+                        <p>Kunyanyi Hosana bagi Rajaku yang duduk di takhta<br>Aku muliakan dan kuagungkan<br>Kau layak disembah</p>
+                    </div>
+                </div>`
+            },
+            kj367: {
+                cat: "Persembahan",
+                title: "KJ 367: Pada-Mu, Tuhan dan Allahku",
+                body: `<div class="lyrics-container">
+                    <div class="lyrics-bait"><h6>Bait 1</h6><p>Pada-Mu, Tuhan dan Allahku, kupersembahkan hidupku:<br>dari-Mu jiwa dan ragaku, hanya dalam-Mu ‘ku teduh.<br>Hatiku yang Engkau pulihkan pada-Mu juga kuberikan.</p></div>
+                    <div class="lyrics-bait"><h6>Bait 2</h6><p>Di dalam Yesus Kau nyatakan, ya Bapa, isi hati-Mu:<br>curahan kasih, kesukaan Engkau limpahkan bagiku.<br>Andaikan orang menyadari, niscaya, Tuhan, Kau dicari.</p></div>
+                    <div class="lyrics-bait"><h6>Bait 3</h6><p>Kumuliakan kuasa kasih, yang dalam Yesus terjelma;<br>‘ku berserah sebulat hati di dalam arus rahmat-Nya.<br>Diriku tak kuingat lagi, lautan kasih kuselami.</p></div>
+                    <div class="lyrics-bait"><h6>Bait 4</h6><p>Betapa Kau mencari aku, hati-Mu rindu padaku.<br>Kauraih aku kepada-Mu membuat aku milik-Mu.<br>Diriku sudah Kau kasihi, Kau jualah yang aku pilih.</p></div>
+                    <div class="lyrics-bait"><h6>Bait 5</h6><p>Nama-Mu, Yesus, suci agung, ya Sumber kasih kurnia;<br>pada-Mu datanglah umat-Mu mencari hidup yang baka.<br>Yang bertelut bertadah-tangan, berlimpah-limpah Kau kenyangkan.</p></div>
+                    <div class="lyrics-bait"><h6>Bait 6</h6><p>Ya Yesus, nama-Mu kiranya dalam hatiku tertera,<br>supaya kasih selamanya dalam hidupku nyatalah:<br>Seluruh kata dan kerjaku biar penuh dengan nama-Mu!</p></div>
+                </div>`
+            },
+            kj376: {
+                cat: "Pengutusan",
+                title: "KJ 376: Ikut Dikau Saja, Tuhan",
+                body: `<div class="lyrics-container">
+                    <div class="lyrics-bait"><h6>Bait 1</h6><p>Ikut Dikau saja, Tuhan, jalan damai bagiku;<br>Aku s’lamat dan sentosa hanya oleh darah-Mu.</p></div>
+                    <div class="lyrics-ref"><p>Refrein:<br>Aku ingin ikut Dikau dan mengabdi pada-Mu:<br>Dalam Dikau, Jurus’lamat, ‘ku bahagia penuh!</p></div>
+                    <div class="lyrics-bait"><h6>Bait 2</h6><p>Ikut Dikau di sengsara, karna janji-Mu teguh;<br>atas kuasa kegelapan Kau menang, ya Tuhanku.</p></div>
+                    <div class="lyrics-bait"><h6>Bait 3</h6><p>Ikut Dikau dalam maut, dalam kemuliaan-Mu;<br>hanya Dikau pimpin aku ke tempat istirahatku.</p></div>
+                </div>`
+            },
+            kj474: {
+                cat: "Doksologi",
+                title: "KJ 474: Kepada-Mu Puji-pujian",
+                body: `<div class="lyrics-container text-center py-10 font-serif text-2xl text-purple-900 italic">
+                    <p>Kepada-Mu puji-pujian,<br>madah syukur dan kemuliaan,<br>ya Bapa, Putra, Roh Kudus,<br>sampai kekal abadi!</p>
+                </div>`
+            }
+        };
+
+        function openModal(id) {
+            const data = content[id];
+            if(!data) return;
+            document.getElementById('mCat').innerText = data.cat || "";
+            document.getElementById('mTitle').innerText = data.title;
+            document.getElementById('mBody').innerHTML = data.body;
+            document.getElementById('appModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('appModal').classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openLightbox(src) {
+            const lb = document.getElementById('lightbox');
+            document.getElementById('lightboxImg').src = src;
+            lb.classList.add('show');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('show');
+        }
+
+        // --- Scroll Reveal Logic ---
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+        // --- Theme Toggle Logic ---
+        const themeToggle = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+        
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            if(theme === 'dark') {
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        });
+
+        // Initialize theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        setTheme(savedTheme);
+
+        // --- Sticky Header & Progress Logic ---
+        const stickyHeader = document.getElementById('stickyHeader');
+        const progressBar = document.getElementById('scrollProgress');
+        let lastScrollY = window.scrollY;
+
+        window.addEventListener('scroll', () => {
+            // Header visibility
+            if (window.scrollY > 300) {
+                stickyHeader.classList.add('show');
+            } else {
+                stickyHeader.classList.remove('show');
+            }
+            
+            // Progress bar
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            progressBar.style.width = scrolled + "%";
+            
+            lastScrollY = window.scrollY;
+        });
+    </script>
+</body>
+</html>
